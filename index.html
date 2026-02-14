@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8" />
 <title>Particle Heart</title>
 <style>
   body {
@@ -25,36 +25,20 @@
     text-shadow: 0 0 20px red, 0 0 40px pink;
     font-weight: bold;
     animation: glow 2s infinite alternate;
+    user-select: none;
+    pointer-events: none;
   }
 
   @keyframes glow {
     from { text-shadow: 0 0 10px red, 0 0 20px pink; }
     to { text-shadow: 0 0 30px red, 0 0 60px hotpink; }
   }
-
-  .flowers {
-    position: absolute;
-    bottom: 20px;
-    width: 100%;
-    text-align: center;
-    font-size: 40px;
-    animation: floatFlowers 4s ease-in-out infinite;
-  }
-
-  @keyframes floatFlowers {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
 </style>
 </head>
 <body>
 
 <div class="valentine-text">
-  💖 Happy Valentine's Day 💖
-</div>
-
-<div class="flowers">
-  🌹 🌸 🌷 🌹 🌸 🌷 🌹
+  Happy Valentine’s Day
 </div>
 
 <canvas id="canvas"></canvas>
@@ -69,6 +53,7 @@ canvas.height = window.innerHeight;
 const particles = [];
 const particleCount = 900;
 
+// Heart equation (parametric)
 function heart(t) {
   const x = 16 * Math.pow(Math.sin(t), 3);
   const y =
@@ -79,6 +64,7 @@ function heart(t) {
   return { x, y };
 }
 
+// Create particles
 for (let i = 0; i < particleCount; i++) {
   const t = Math.random() * Math.PI * 2;
   const pos = heart(t);
@@ -98,6 +84,7 @@ function animate() {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   particles.forEach(p => {
+    // Move toward target
     p.vx += (p.tx - p.x) * 0.01;
     p.vy += (p.ty - p.y) * 0.01;
 
@@ -107,6 +94,7 @@ function animate() {
     p.x += p.vx;
     p.y += p.vy;
 
+    // Draw particle
     ctx.beginPath();
     ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
     ctx.fillStyle = "red";
@@ -120,4 +108,11 @@ function animate() {
 
 animate();
 
-window.addEv
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
